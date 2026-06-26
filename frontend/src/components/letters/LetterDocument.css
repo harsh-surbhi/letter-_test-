@@ -1,0 +1,168 @@
+/*
+ * Static letter-body table styles for LetterDocument.
+ *
+ * LetterDocument renders stored letter HTML for the non-editor surfaces
+ * (ViewLettersPage Actions-column PDF download, Share, the approved-letter
+ * viewer and the public QR page). On those routes no live ProseMirror editor
+ * is mounted, so prosemirror-view's runtime stylesheet and the editor's
+ * `.ProseMirror table[...]` rules are not applied to the rendered body.
+ *
+ * The rules below are mirrored from new-editor/styles/editor.css (table base)
+ * and new-editor/styles/ribbon.css (the `data-table-style` presets) so tables
+ * render identically to the editor/preview instead of the previous Tailwind
+ * approximation (which stretched tables to full width, removed cell padding
+ * and forced gray headers). Keep these in sync with those two files if the
+ * editor table styling changes.
+ *
+ * Scope: only tables. Paragraph/list/heading spacing is intentionally left to
+ * the existing inline classes so body pagination (and approved-signature page
+ * placement) is unchanged.
+ */
+
+/* ---- Table base (mirrors `.ProseMirror table` / `td` / `th` in editor.css) ---- */
+.sepl-letter-prose table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* Pasted tables (Word/Excel) often carry explicit inline widths that overflow
+ * the content column; cap them while preserving internal proportions. */
+.sepl-letter-prose table[style*="width"],
+.sepl-letter-prose table[width],
+.sepl-letter-prose table[style*="min-width"] {
+  max-width: 100% !important;
+}
+
+.sepl-letter-prose td,
+.sepl-letter-prose th {
+  min-width: 1em;
+  border: 1px solid #000;
+  padding: 6px 8px;
+  vertical-align: top;
+  box-sizing: border-box;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.sepl-letter-prose td[style*="width"],
+.sepl-letter-prose th[style*="width"],
+.sepl-letter-prose td[width],
+.sepl-letter-prose th[width] {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.sepl-letter-prose th {
+  background: transparent;
+  font-weight: bold;
+  text-align: left;
+}
+.sepl-letter-prose table[data-table-style] th {
+  background: #f1f3f5;
+}
+
+/* ---- Presets (mirror `.ProseMirror table[data-table-style="…"]` in ribbon.css) ---- */
+
+/* Plain - minimal borders */
+.sepl-letter-prose table[data-table-style="plain"],
+.sepl-letter-prose table[data-table-style="plain"] th,
+.sepl-letter-prose table[data-table-style="plain"] td {
+  border-color: #d0d0d0 !important;
+}
+
+/* Grid - 1px black borders all-round, light header fill */
+.sepl-letter-prose table[data-table-style="grid"] th,
+.sepl-letter-prose table[data-table-style="grid"] td {
+  border: 1px solid #000 !important;
+}
+.sepl-letter-prose table[data-table-style="grid"] th {
+  background: #f1f3f5 !important;
+}
+
+/* Accent presets - colored header row */
+.sepl-letter-prose table[data-table-style="grid-accent1"] th,
+.sepl-letter-prose table[data-table-style="grid-accent1"] td { border: 1px solid #2e74b5 !important; }
+.sepl-letter-prose table[data-table-style="grid-accent1"] tr:first-child th,
+.sepl-letter-prose table[data-table-style="grid-accent1"] tr:first-child td {
+  background: #2e74b5 !important; color: #fff !important;
+}
+
+.sepl-letter-prose table[data-table-style="grid-accent2"] th,
+.sepl-letter-prose table[data-table-style="grid-accent2"] td { border: 1px solid #548235 !important; }
+.sepl-letter-prose table[data-table-style="grid-accent2"] tr:first-child th,
+.sepl-letter-prose table[data-table-style="grid-accent2"] tr:first-child td {
+  background: #548235 !important; color: #fff !important;
+}
+
+.sepl-letter-prose table[data-table-style="grid-accent3"] th,
+.sepl-letter-prose table[data-table-style="grid-accent3"] td { border: 1px solid #c00000 !important; }
+.sepl-letter-prose table[data-table-style="grid-accent3"] tr:first-child th,
+.sepl-letter-prose table[data-table-style="grid-accent3"] tr:first-child td {
+  background: #c00000 !important; color: #fff !important;
+}
+
+/* List Light - horizontal borders only */
+.sepl-letter-prose table[data-table-style="list-light"] th,
+.sepl-letter-prose table[data-table-style="list-light"] td {
+  border: 0 !important;
+  border-bottom: 1px solid #bbb !important;
+}
+.sepl-letter-prose table[data-table-style="list-light"] tr:first-child th,
+.sepl-letter-prose table[data-table-style="list-light"] tr:first-child td {
+  border-top: 2px solid #333 !important;
+  border-bottom: 1px solid #333 !important;
+  background: transparent !important;
+  font-weight: 600;
+}
+
+/* Banded rows */
+.sepl-letter-prose table[data-table-style="banded-rows"] th,
+.sepl-letter-prose table[data-table-style="banded-rows"] td {
+  border: 1px solid #ccc !important;
+}
+.sepl-letter-prose table[data-table-style="banded-rows"] tr:nth-child(even) td,
+.sepl-letter-prose table[data-table-style="banded-rows"] tr:nth-child(even) th {
+  background: #f3f6fa !important;
+}
+
+/* Banded columns */
+.sepl-letter-prose table[data-table-style="banded-cols"] th,
+.sepl-letter-prose table[data-table-style="banded-cols"] td {
+  border: 1px solid #ccc !important;
+}
+.sepl-letter-prose table[data-table-style="banded-cols"] tr td:nth-child(even),
+.sepl-letter-prose table[data-table-style="banded-cols"] tr th:nth-child(even) {
+  background: #f3f6fa !important;
+}
+
+/* Banded + accent header */
+.sepl-letter-prose table[data-table-style="banded-accent"] th,
+.sepl-letter-prose table[data-table-style="banded-accent"] td {
+  border: 1px solid #2e74b5 !important;
+}
+.sepl-letter-prose table[data-table-style="banded-accent"] tr:first-child th,
+.sepl-letter-prose table[data-table-style="banded-accent"] tr:first-child td {
+  background: #2e74b5 !important; color: #fff !important;
+}
+.sepl-letter-prose table[data-table-style="banded-accent"] tr:nth-child(even):not(:first-child) td {
+  background: #dbe6f3 !important;
+}
+
+/* Total Row - emphasised last row */
+.sepl-letter-prose table[data-table-style="total-row"] th,
+.sepl-letter-prose table[data-table-style="total-row"] td {
+  border: 1px solid #999 !important;
+}
+.sepl-letter-prose table[data-table-style="total-row"] tr:last-child td,
+.sepl-letter-prose table[data-table-style="total-row"] tr:last-child th {
+  border-top: 2px solid #222 !important;
+  font-weight: 700;
+  background: #f5f5f5 !important;
+}

@@ -1,0 +1,23 @@
+# Dependencies
+node_modules
+
+# Environment
+.env
+.env.local
+
+# Build
+dist
+
+# Uploads
+uploads
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
